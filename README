@@ -1,0 +1,316 @@
+# HỆ THỐNG KHO DỮ LIỆU PHÂN TÍCH TÁC ĐỘNG CỦA AI ĐẾN KẾT QUẢ HỌC TẬP CỦA SINH VIÊN
+
+## 1. Giới thiệu đề tài
+
+Đề tài tập trung xây dựng một hệ thống kho dữ liệu (Data Warehouse) nhằm phân tích tác động của việc sử dụng Trí tuệ nhân tạo (AI) đến hành vi học tập và kết quả học tập của sinh viên.
+
+Hệ thống thực hiện:
+
+* Thu thập dữ liệu từ nhiều nguồn
+* Làm sạch và chuẩn hóa dữ liệu
+* Sinh dữ liệu mô phỏng (mock/synthetic)
+* Thiết kế mô hình Data Warehouse theo Star Schema
+* Lưu trữ dữ liệu bằng PostgreSQL
+* Trực quan hóa dữ liệu bằng Power BI
+
+---
+
+# 2. Mục tiêu đề tài
+
+Đề tài hướng tới các mục tiêu sau:
+
+* Phân tích mối quan hệ giữa việc sử dụng AI và kết quả học tập
+* Đánh giá mức độ phụ thuộc AI của sinh viên
+* Phân tích ảnh hưởng của thói quen học tập đến GPA
+* Xây dựng hệ thống Data Warehouse phục vụ phân tích dữ liệu giáo dục
+* Hỗ trợ trực quan hóa dữ liệu thông qua dashboard
+
+---
+
+# 3. Công nghệ sử dụng
+
+| Công nghệ        | Mục đích                     |
+| ---------------- | ---------------------------- |
+| Python           | Xử lý dữ liệu & ETL          |
+| Pandas           | Làm sạch và biến đổi dữ liệu |
+| NumPy            | Xử lý dữ liệu số             |
+| Jupyter Notebook | Thực hiện pipeline ETL       |
+| PostgreSQL       | Lưu trữ Data Warehouse       |
+| SQLAlchemy       | Kết nối PostgreSQL           |
+| Power BI         | Dashboard & trực quan hóa    |
+| Docker           | Triển khai PostgreSQL        |
+
+---
+
+# 4. Nguồn dữ liệu
+
+## 4.1 Dataset khảo sát thực tế
+
+Dữ liệu khảo sát sinh viên bao gồm:
+
+* Thói quen học tập
+* Mức độ sử dụng AI
+* Điểm GPA
+* Hành vi học tập
+* Mức độ phụ thuộc AI
+
+---
+
+## 4.2 Dataset mock
+
+Dữ liệu được mô phỏng từ dataset khảo sát thật nhằm:
+
+* Tăng số lượng dữ liệu
+* Giữ phân phối gần với dữ liệu thực tế
+* Hỗ trợ phân tích ổn định hơn
+
+---
+
+## 4.3 Dataset synthetic 8000 dòng
+
+Dataset lớn dùng để:
+
+* Mô phỏng dữ liệu sinh viên
+* Phân tích hành vi sử dụng AI
+* Kiểm thử hệ thống Data Warehouse
+
+---
+
+# 5. Quy trình ETL
+
+Hệ thống áp dụng quy trình ETL hoàn chỉnh.
+
+---
+
+## 5.1 Extract (Trích xuất dữ liệu)
+
+Dữ liệu được lấy từ:
+
+* Excel Forms
+* CSV files
+* Synthetic datasets
+
+---
+
+## 5.2 Transform (Biến đổi dữ liệu)
+
+### Làm sạch dữ liệu
+
+Các bước xử lý:
+
+* Xử lý giá trị thiếu (Missing Values)
+* Chuẩn hóa dữ liệu
+* Đổi kiểu dữ liệu
+* Xử lý dữ liệu bất thường
+* Chuẩn hóa giá trị Yes/No
+* Loại bỏ dữ liệu trùng lặp
+
+---
+
+### Feature Engineering
+
+Hệ thống tạo thêm các thuộc tính phục vụ phân tích:
+
+| Feature                | Ý nghĩa                     |
+| ---------------------- | --------------------------- |
+| dependency_level       | Mức độ phụ thuộc AI         |
+| performance_group      | Nhóm kết quả học tập        |
+| ai_risk_level          | Mức độ rủi ro AI            |
+| study_balance_index    | Chỉ số cân bằng học tập     |
+| ai_effectiveness_index | Mức độ hiệu quả khi dùng AI |
+| high_social_media_flag | Cờ sử dụng MXH cao          |
+| prompt_outlier_flag    | Phát hiện prompt bất thường |
+| ai_usage_outlier_flag  | Phát hiện dùng AI quá mức   |
+
+---
+
+## 5.3 Load (Nạp dữ liệu)
+
+Dữ liệu sau xử lý được:
+
+* Lưu vào PostgreSQL
+* Đưa vào Power BI để phân tích
+
+---
+
+# 6. Cấu trúc thư mục dự án
+
+```text
+AI_Student_DW_Project/
+│
+├── data/
+│   ├── raw/
+│   ├── cleaned/
+│   ├── mock/
+│   └── warehouse/
+│
+├── notebooks/
+│   ├── 01_clean_real_survey.ipynb
+│   ├── 02_mock_real_survey.ipynb
+│   ├── 03_clean_8000_dataset.ipynb
+│   ├── 04_merge_datasets.ipynb
+│   ├── 05_feature_engineering.ipynb
+│   ├── 06_create_fact_dim.ipynb
+│   └── 07_import_postgresql.ipynb
+│
+├── sql/
+│   └── create_tables.sql
+│
+├── powerbi/
+│   └── dashboard.pbix
+│
+└── README.md
+```
+
+---
+
+#7. Thiết kế Kho dữ liệu (Data Warehouse Design)
+Hệ thống được thiết kế theo kiến trúc Mô hình đa chiều (Dimensional Modeling). Cụ thể, nhóm áp dụng Star Schema (Mô hình hình sao) kết hợp với các bảng cầu nối (Bridge Tables) nhằm xử lý triệt để các bài toán có mối quan hệ nhiều-nhiều (Many-to-Many). Kiến trúc hoàn chỉnh bao gồm 11 bảng, được tối ưu hóa cho tốc độ truy vấn OLAP và trích xuất báo cáo BI.
+
+#7.1. Bảng Sự kiện (Fact Tables)
+Đóng vai trò là trung tâm tính toán của hệ thống, lưu trữ các thước đo định lượng (Measures) và các khóa ngoại (Foreign Keys) liên kết đến các bảng chiều.
+
+fact_ai_engagement: Đo lường cường độ và hành vi tương tác với công cụ AI của sinh viên. Bảng bao gồm các chỉ số: Tổng thời lượng sử dụng AI, số lượng câu lệnh (prompt) mỗi tuần, điểm đánh giá mức độ phụ thuộc và tỷ lệ % nội dung học tập do AI tự động tạo ra.
+
+fact_academic_performance: Đo lường hiệu suất và kết quả học tập thực tế. Bảng bao gồm các chỉ số cốt lõi: Điểm trung bình tích lũy (GPA), điểm bài tập trung bình, chỉ số mức độ hiểu bài và tốc độ cải thiện thành tích học tập.
+
+#7.2. Bảng Chiều (Dimension Tables)
+Cung cấp các lăng kính phân tích (Who, What, How) để tạo ngữ cảnh và phân nhóm dữ liệu từ các Fact Tables.
+
+dim_student: Lưu trữ thông tin nhân khẩu học và lý lịch học tập cơ bản (Giới tính, Độ tuổi, Năm học, Nhóm ngành đào tạo).
+
+dim_ai_profile: Định hình phân khúc hành vi người dùng AI (Nhóm mức độ sử dụng, Nhóm mức độ phụ thuộc, Phân loại rủi ro học thuật).
+
+dim_study_habits: Phác họa thói quen sinh hoạt và tự học (Thời lượng học tự túc, thời gian ngủ, thời gian sử dụng mạng xã hội).
+
+dim_performance_profile: Phân loại trạng thái kết quả học tập (Nhóm xếp loại GPA, Nhóm mức độ cải thiện, Nhóm hiệu quả sử dụng AI).
+
+dim_ai_tools: Danh mục từ điển các công cụ AI đang lưu hành (ChatGPT, Gemini, Claude, Copilot).
+
+dim_ai_purpose: Danh mục các mục đích sử dụng AI trong học tập (Viết code, Viết bài luận, Giải bài tập/Hỏi đáp, Tóm tắt tài liệu).
+
+dim_data_source: Quản lý siêu dữ liệu (Metadata) để truy vết nguồn gốc dòng dữ liệu (Dữ liệu khảo sát thực tế real_survey, dữ liệu mô phỏng mock_data, dữ liệu tổng hợp synthetic_data).
+
+#7.3. Bảng Cầu nối (Bridge Tables)
+Được thiết kế chuyên biệt để phân giải đặc thù dữ liệu phức tạp: "Một sinh viên có thể dùng nhiều công cụ AI và phục vụ cho nhiều mục đích học tập khác nhau".
+
+bridge_ai_tools: Giải quyết quan hệ nhiều-nhiều (N:N) giữa sinh viên (dim_student) và công cụ AI (dim_ai_tools).
+
+bridge_ai_purpose: Giải quyết quan hệ nhiều-nhiều (N:N) giữa sinh viên (dim_student) và mục đích sử dụng (dim_ai_purpose).
+
+#8. Triển khai PostgreSQL & Đường ống Dữ liệu (ETL Pipeline)
+Hệ quản trị cơ sở dữ liệu PostgreSQL được lựa chọn làm nền tảng lưu trữ Data Warehouse và được triển khai cô lập, nhất quán trong môi trường Docker container.
+
+Quy trình ETL (Extract, Transform, Load) nạp dữ liệu vào kho được thực hiện theo luồng 4 bước chuẩn hóa:
+
+Khởi tạo cấu trúc (Data Definition): Thực thi các tập lệnh SQL (DDL) để khởi tạo Schema và 11 bảng với các ràng buộc kiểu dữ liệu chặt chẽ.
+
+Nạp dữ liệu (Load): Sử dụng script Python (kết hợp thư viện Pandas và cơ chế kết nối DB) để tự động hóa việc đọc 11 file CSV đã làm sạch và import (bulk insert) vào các bảng PostgreSQL tương ứng.
+
+Thiết lập Ràng buộc (Constraints): Cấu hình hệ thống Khóa chính (Primary Key) và Khóa ngoại (Foreign Key) bằng SQL (ALTER TABLE) nhằm khóa chặt tính toàn vẹn dữ liệu (Data Integrity) giữa các bảng Fact, Dim và Bridge.
+
+Kiểm định chất lượng (Data QA): Thực thi các câu lệnh truy vấn SQL (JOIN, GROUP BY) để kiểm tra chéo logic tính toán, đảm bảo dữ liệu không bị thất thoát hoặc trùng lặp (duplication) trước khi kết nối lên tầng phân tích Business Intelligence (BI).
+
+# 9. Dashboard Power BI
+
+Dashboard hỗ trợ:
+
+* Trực quan hóa dữ liệu
+* Phân tích hành vi sử dụng AI
+* Phân tích học tập
+* Hỗ trợ đưa ra insight
+
+---
+
+## Các dashboard chính
+
+### Dashboard tổng quan
+
+* Tổng số sinh viên
+* GPA trung bình
+* Mức độ sử dụng AI trung bình
+* Dependency Score trung bình
+
+---
+
+### Dashboard phân tích AI
+
+* AI Usage vs GPA
+* Dependency vs Performance
+* AI Effectiveness Analysis
+
+---
+
+### Dashboard phân tích học tập
+
+* Study Hours vs GPA
+* Social Media vs GPA
+* Sleep Hours Analysis
+
+---
+
+### Dashboard công cụ AI
+
+* Công cụ AI được dùng nhiều nhất
+* Mục đích sử dụng AI
+* Phân tích hiệu quả công cụ AI
+
+---
+
+# 10. Insight dự kiến
+
+Một số insight có thể rút ra:
+
+* Sinh viên phụ thuộc AI quá mức có xu hướng giảm khả năng hiểu bài.
+* Sử dụng AI hợp lý có thể cải thiện kết quả học tập.
+* Thời gian dùng mạng xã hội cao có thể ảnh hưởng tiêu cực đến GPA.
+* Sinh viên dùng AI để hỗ trợ học tập thường đạt hiệu quả tốt hơn sinh viên lạm dụng AI-generated content.
+
+---
+
+# 11. Khó khăn trong quá trình thực hiện
+
+Các vấn đề đã xử lý:
+
+* Schema dữ liệu không đồng nhất
+* Khác biệt thang điểm giữa datasets
+* Missing Values
+* Dữ liệu synthetic chưa đồng nhất
+* Lỗi import PostgreSQL
+* Quan hệ dữ liệu trong Power BI
+* Feature engineering phức tạp
+
+---
+
+# 12. Hướng phát triển
+
+Các hướng mở rộng:
+
+* Dashboard realtime
+* Tự động hóa ETL
+* Dự đoán AI dependency bằng Machine Learning
+* Hệ thống recommendation
+* Triển khai web analytics platform
+
+---
+
+# 13. Kết luận
+
+Đề tài đã xây dựng thành công một hệ thống Data Warehouse hoàn chỉnh phục vụ phân tích tác động của AI đến hành vi học tập và kết quả học tập của sinh viên.
+
+Hệ thống tích hợp:
+
+* ETL Pipeline
+* Data Cleaning
+* Synthetic Data
+* Feature Engineering
+* Star Schema
+* PostgreSQL
+* Power BI Dashboard
+
+Qua đó giúp hỗ trợ:
+
+* Phân tích dữ liệu giáo dục
+* Trực quan hóa insight
+* Đánh giá hành vi sử dụng AI trong học tập
+* Ứng dụng Data Warehouse vào bài toán thực tế trong giáo dục.
